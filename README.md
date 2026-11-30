@@ -1,7 +1,27 @@
-✈️ Havayolu Yolcu Memnuniyeti Analizi
-Havayolu yolcu memnuniyetini etkileyen temel faktörleri veri temizleme, keşifçi veri analizi (EDA) ve iş odaklı içgörüler aracılığıyla inceleyen uçtan uca bir veri analizi projesi.
+# ✈️ Havayolu Yolcu Memnuniyeti Analizi
 
-Bu projenin temel amacı, ham havayolu anket verilerini karar alma süreçlerini destekleyecek ve müşteri memnuniyetini artıracak anlamlı iş içgörülerine dönüştürmektir.
+> **103.904 yolcu anketini analiz ederek memnuniyeti hangi yolcu segmentlerinin, hizmet puanlarının ve uçuş gecikmelerinin etkilediğini ortaya koyan uçtan uca veri analizi projesi.** Sonuçlar, etkileşimli dashboard ve grafiklerle özetlenmiş final raporuyla sunulur.
+
+## Proje bir bakışta
+
+| Bu proje ne yapıyor? | Ne sunuyor? |
+|---|---|
+| Anket verisini inceliyor, temizliyor ve keşifsel analiz uyguluyor. | Sınıf, seyahat amacı ve müşteri tipine göre memnuniyet karşılaştırmaları. |
+| Hizmet puanları ve gecikmeler ile memnuniyet arasındaki örüntüleri araştırıyor. | Filtrelenebilir Streamlit dashboard ve iki sayfalık görsel PDF rapor. |
+| Bulguları havayolu hizmetini geliştirmeye yönelik iş önerilerine çeviriyor. | Jupyter notebook’ları, temel bulgular ve uygulanabilir öneriler. |
+
+**Temel sonuç:** Veri setindeki yolcuların %43,3’ü memnun. Memnuniyet Business sınıfında %69,4 iken Economy sınıfında %18,6; iş seyahatinde %58,3 iken kişisel seyahatte %10,2. Bu farklar segment deneyimini ve hizmet puanlarını iyileştirme fırsatlarını görünür kılıyor.
+
+**Veri:** Kaggle Airline Passenger Satisfaction anket verisi · **103.904 satır** · **25 sütun** (hedef değişken dâhil).
+
+### Hızlı başlangıç
+
+```bash
+pip install -r requirements.txt
+streamlit run dashboard/app.py
+```
+
+Final raporu: [`reports/Final_Report.pdf`](reports/Final_Report.pdf). Raporu veri dosyasından yeniden üretmek için `python reports/generate_final_report.py` komutunu çalıştırın.
 
 
 📌 Projeye Genel Bakış
@@ -36,7 +56,7 @@ Veri Seti Özeti
 
 Gözlem sayısı: 103.904
 
-Değişken sayısı: 24
+Ham CSV sütun sayısı: 25 (indeks ve kimlik sütunları dâhil)
 
 Hedef değişken: Memnuniyet (Satisfaction)
 
@@ -181,7 +201,8 @@ Bu öneriler, veri analizi sonucunda elde edilen bulgulara dayanmaktadır ve hav
 ```text
 airline-passenger-satisfaction-analysis
 │
-├── dashboard/                        # Dashboard files (planned)
+├── dashboard/
+│   └── app.py                         # Interactive Streamlit dashboard
 │
 ├── data
 │   ├── raw
@@ -196,7 +217,9 @@ airline-passenger-satisfaction-analysis
 │   ├── 03_exploratory_data_analysis.ipynb # Exploratory Data Analysis (EDA)
 │   └── 04_business_report.ipynb           # Business insights and recommendations
 │
-├── reports                            # Project reports (planned)
+├── reports
+│   ├── Final_Report.pdf               # Visual summary of findings
+│   └── generate_final_report.py       # Rebuild the PDF report
 │
 ├── .gitignore
 ├── README.md
@@ -242,7 +265,6 @@ Run the notebooks in the following order:
 
 Bu proje gelecekte aşağıdaki geliştirmelerle genişletilebilir:
 
-- Streamlit kullanılarak etkileşimli bir dashboard geliştirilmesi.
 - Yolcu memnuniyetini tahmin eden makine öğrenmesi modellerinin oluşturulması.
 - Bulguları desteklemek amacıyla ileri düzey istatistiksel analizlerin uygulanması.
 - Müşteri davranışlarını daha ayrıntılı incelemek için yeni görselleştirmelerin eklenmesi.

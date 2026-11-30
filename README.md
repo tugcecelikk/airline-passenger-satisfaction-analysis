@@ -15,9 +15,11 @@
 **Veri:** Kaggle Airline Passenger Satisfaction anket verisi · **103.904 satır** · **25 sütun** .
 
 
-## Final Report (English)
+## Final Rapor
 
-[![Final Raporu ](reports/Final_Report_preview.png)](reports/Final_Report.pdf)
+[📄 İngilizce final raporunu aç veya indir (PDF)](reports/Final_Report.pdf)
+
+[![İngilizce final raporu önizlemesi](reports/Final_Report_preview.png)](reports/Final_Report.pdf)
 
 
 ### 1. Yolcu Profili
@@ -189,15 +191,15 @@ Bu öneriler, veri analizi sonucunda elde edilen bulgulara dayanmaktadır ve hav
 
 
 
-## Technologies Used
+## Kullanılan Teknolojiler
 
-| Category | Technologies |
-|----------|--------------|
-| Programming Language | Python |
-| Data Manipulation | Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn |
-| Development Environment | Jupyter Notebook, Visual Studio Code |
-| Version Control | Git, GitHub |
+| Kategori | Teknolojiler |
+|---|---|
+| Programlama dili | Python |
+| Veri işleme | Pandas, NumPy |
+| Veri görselleştirme | Matplotlib, Seaborn |
+| Geliştirme ortamı | Jupyter Notebook, Visual Studio Code |
+| Sürüm kontrolü | Git, GitHub |
 
 
 

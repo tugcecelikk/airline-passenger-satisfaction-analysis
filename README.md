@@ -1,6 +1,6 @@
 # ✈️ Havayolu Yolcu Memnuniyeti Analizi
 
-> **103.904 yolcu anketini analiz ederek memnuniyeti hangi yolcu segmentlerinin, hizmet puanlarının ve uçuş gecikmelerinin etkilediğini ortaya koyan uçtan uca veri analizi projesi.** Sonuçlar, etkileşimli dashboard ve grafiklerle özetlenmiş final raporuyla sunulur.
+> **103.904 yolcu anketini analiz ederek memnuniyeti hangi yolcu segmentlerinin, hizmet puanlarının ve uçuş gecikmelerinin etkilediğini ortaya koyan veri analizi projesi.** Sonuçlar, etkileşimli dashboard ve grafiklerle özetlenmiş final raporuyla sunulmuştur.
 
 ## Proje bir bakışta
 
@@ -12,7 +12,7 @@
 
 **Temel sonuç:** Veri setindeki yolcuların %43,3’ü memnun. Memnuniyet Business sınıfında %69,4 iken Economy sınıfında %18,6; iş seyahatinde %58,3 iken kişisel seyahatte %10,2. Bu farklar segment deneyimini ve hizmet puanlarını iyileştirme fırsatlarını görünür kılıyor.
 
-**Veri:** Kaggle Airline Passenger Satisfaction anket verisi · **103.904 satır** · **25 sütun** (hedef değişken dâhil).
+**Veri:** Kaggle Airline Passenger Satisfaction anket verisi · **103.904 satır** · **25 sütun** .
 
 ### Hızlı başlangıç
 
@@ -21,10 +21,24 @@ pip install -r requirements.txt
 streamlit run dashboard/app.py
 ```
 
-Final raporu: [`reports/Final_Report.pdf`](reports/Final_Report.pdf). Raporu veri dosyasından yeniden üretmek için `python reports/generate_final_report.py` komutunu çalıştırın.
+Final raporu: [`reports/Final_Report.pdf`](reports/Final_Report.pdf).
+
+### 1. Yolcu Profili
+
+[![Yolcu Profili dashboard görünümü](dashboard/dashboard_preview.png)](dashboard/app.py)
+
+### 2. Temel KPI’lar
+
+[![Temel KPI’lar dashboard görünümü](dashboard/previews/key_metrics.png)](dashboard/app.py)
+
+### 3. Genel Bakış ve öneriler
+
+[![Genel Bakış dashboard görünümü](dashboard/previews/overview.png)](dashboard/app.py)
+
+Görseller gerçek veriyle hazırlanmış statik README önizlemeleridir. Filtrelenebilir dashboard kodu [`dashboard/app.py`](dashboard/app.py) dosyasındadır.
 
 
-📌 Projeye Genel Bakış
+Projeye Genel Bakış
 Müşteri memnuniyeti, havayolu sektöründeki en önemli performans göstergelerinden biridir. Yolcu memnuniyetini hangi faktörlerin etkilediğini anlamak, havayolu şirketlerinin hizmet kalitesini artırmasına, müşteri sadakatini yükseltmesine ve veriye dayalı iş kararları almasına yardımcı olur.
 
 Bu proje, bir havayolu yolcu memnuniyeti veri seti üzerinde uçtan uca keşifçi veri analizi (EDA) gerçekleştirmektedir. Analiz süreci; veriyi anlama, veri temizleme, keşifçi veri analizi ve iş odaklı raporlama adımlarını içermektedir.
@@ -32,24 +46,20 @@ Bu proje, bir havayolu yolcu memnuniyeti veri seti üzerinde uçtan uca keşifç
 Bu projenin temel odak noktası, bir makine öğrenmesi modeli kurmaktan ziyade, veri içindeki anlamlı örüntüleri ortaya çıkarmak ve bunları eyleme geçirilebilir iş içgörülerine (actionable business insights) dönüştürmektir.
 
 
-🎯 Business Problem
-Havayolu şirketleri her uçuştan sonra büyük miktarda müşteri geri bildirimi toplar. Ancak, hangi faktörlerin yolcu memnuniyeti üzerinde en büyük etkiye sahip olduğunu belirlemek zorlayıcı olabilir.
+Business Problem
+Havayolu şirketleri her uçuştan sonra büyük miktarda müşteri geri bildirimi toplar. Ancak hangi faktörlerin yolcu memnuniyeti üzerinde en büyük etkiye sahip olduğunu belirlemek zorlayıcı olabilir.
 
 Bu projenin temel amacı, aşağıdaki iş sorularına yanıt bulmaktır:
 
 Yolcu memnuniyeti üzerinde en güçlü etkiye sahip faktörler hangileridir?
-
 Uçuş gecikmeleri müşteri memnuniyetini önemli ölçüde düşürüyor mu?
-
 Business Class yolcuları, Ekonomi sınıfı yolcularına göre daha mı memnun?
-
 Müşteri sadakati memnuniyet seviyelerini etkiliyor mu?
-
 Seyahat amacı müşteri memnuniyetini etkiler mi?
 
 
 
-📊 Veri Seti
+Veri Seti
 Veri seti, havayolu yolcularından seyahat deneyimleri ve memnuniyet seviyeleri hakkında toplanan bilgileri içermektedir.
 
 Veri Seti Özeti
@@ -78,7 +88,7 @@ Genel yolcu memnuniyeti
 
 
 
-## 🔍 Methodology
+## Methodology
 
 Bu proje, ham verinin iş kararlarını destekleyen anlamlı içgörülere dönüştürülmesi amacıyla uçtan uca (end-to-end) bir veri analizi süreci izlenerek gerçekleştirilmiştir.
 
@@ -125,7 +135,7 @@ Analizlerden elde edilen bulgular yalnızca istatistiksel olarak değerlendirilm
 
 Elde edilen sonuçlar doğrultusunda müşteri memnuniyetini artırmaya yönelik uygulanabilir öneriler geliştirilmiş ve proje genel bir değerlendirme ile tamamlanmıştır.
 
-## 📈 Key Findings
+## Key Findings
 
 Analiz sonucunda müşteri memnuniyetini etkileyen temel faktörler aşağıda özetlenmiştir.
 
@@ -166,7 +176,7 @@ Memnun olan yolcuların yaş ortalaması, memnun olmayan yolculara göre bir mik
 
 Bu bulgular doğrultusunda müşteri memnuniyetini artırmaya yönelik iş önerileri geliştirilmiş ve bir sonraki bölümde sunulmuştur.
 
-## 💼 Business Recommendations
+## Business Recommendations
 
 Analiz sonucunda elde edilen bulgular doğrultusunda aşağıdaki iş önerileri geliştirilmiştir.
 
@@ -196,37 +206,6 @@ Bu öneriler, veri analizi sonucunda elde edilen bulgulara dayanmaktadır ve hav
 
 
 
-## 📂 Project Structure
-
-```text
-airline-passenger-satisfaction-analysis
-│
-├── dashboard/
-│   └── app.py                         # Interactive Streamlit dashboard
-│
-├── data
-│   ├── raw
-│   │   ├── processed
-│   │   └── train.csv
-│
-├── figures                           # Visualizations created during the analysis
-│
-├── notebooks
-│   ├── 01_data_understanding.ipynb        # Dataset overview
-│   ├── 02_data_cleaning.ipynb             # Data preprocessing and cleaning
-│   ├── 03_exploratory_data_analysis.ipynb # Exploratory Data Analysis (EDA)
-│   └── 04_business_report.ipynb           # Business insights and recommendations
-│
-├── reports
-│   ├── Final_Report.pdf               # Visual summary of findings
-│   └── generate_final_report.py       # Rebuild the PDF report
-│
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
-
-
 
 ## Technologies Used
 
@@ -240,46 +219,3 @@ airline-passenger-satisfaction-analysis
 
 
 
-## Installation
-
-1. Clone the repository
-```bash
-
-git clone https://github.com/USERNAME/airline-passenger-satisfaction-analysis.git
-
-cd airline-passenger-satisfaction-analysis
-
-pip install -r requirements.txt
-```fi
-
-## How to Run
-
-Run the notebooks in the following order:
-
-1. Data Understanding
-2. Data Cleaning
-3. Exploratory Data Analysis
-4. Business Report
-
-## Future Improvements
-
-Bu proje gelecekte aşağıdaki geliştirmelerle genişletilebilir:
-
-- Yolcu memnuniyetini tahmin eden makine öğrenmesi modellerinin oluşturulması.
-- Bulguları desteklemek amacıyla ileri düzey istatistiksel analizlerin uygulanması.
-- Müşteri davranışlarını daha ayrıntılı incelemek için yeni görselleştirmelerin eklenmesi.
-- Yolcu memnuniyetini etkileyen değişkenlerin önem derecelerinin analiz edilmesi.
-
-
-## Author
-
-**Tuğçe Çelik**
-
-Statistics Student at Hacettepe University
-
-Passionate about Data Analysis, Data Visualization and Machine Learning.
-
-### Connect with me
-
-- GitHub: https://github.com/
-- LinkedIn: https://www.linkedin.com/in/

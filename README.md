@@ -14,14 +14,11 @@
 
 **Veri:** Kaggle Airline Passenger Satisfaction anket verisi · **103.904 satır** · **25 sütun** .
 
-### Hızlı başlangıç
 
-```bash
-pip install -r requirements.txt
-streamlit run dashboard/app.py
-```
+## Final Report (English)
 
-Final raporu: [`reports/Final_Report.pdf`](reports/Final_Report.pdf).
+[![Final Raporu ](reports/Final_Report_preview.png)](reports/Final_Report.pdf)
+
 
 ### 1. Yolcu Profili
 
@@ -35,10 +32,8 @@ Final raporu: [`reports/Final_Report.pdf`](reports/Final_Report.pdf).
 
 [![Genel Bakış dashboard görünümü](dashboard/previews/overview.png)](dashboard/app.py)
 
-Görseller gerçek veriyle hazırlanmış statik README önizlemeleridir. Filtrelenebilir dashboard kodu [`dashboard/app.py`](dashboard/app.py) dosyasındadır.
 
-
-Projeye Genel Bakış
+## Projeye Genel Bakış
 Müşteri memnuniyeti, havayolu sektöründeki en önemli performans göstergelerinden biridir. Yolcu memnuniyetini hangi faktörlerin etkilediğini anlamak, havayolu şirketlerinin hizmet kalitesini artırmasına, müşteri sadakatini yükseltmesine ve veriye dayalı iş kararları almasına yardımcı olur.
 
 Bu proje, bir havayolu yolcu memnuniyeti veri seti üzerinde uçtan uca keşifçi veri analizi (EDA) gerçekleştirmektedir. Analiz süreci; veriyi anlama, veri temizleme, keşifçi veri analizi ve iş odaklı raporlama adımlarını içermektedir.
@@ -46,45 +41,32 @@ Bu proje, bir havayolu yolcu memnuniyeti veri seti üzerinde uçtan uca keşifç
 Bu projenin temel odak noktası, bir makine öğrenmesi modeli kurmaktan ziyade, veri içindeki anlamlı örüntüleri ortaya çıkarmak ve bunları eyleme geçirilebilir iş içgörülerine (actionable business insights) dönüştürmektir.
 
 
-Business Problem
+## İş Problemi
 Havayolu şirketleri her uçuştan sonra büyük miktarda müşteri geri bildirimi toplar. Ancak hangi faktörlerin yolcu memnuniyeti üzerinde en büyük etkiye sahip olduğunu belirlemek zorlayıcı olabilir.
 
 Bu projenin temel amacı, aşağıdaki iş sorularına yanıt bulmaktır:
 
-Yolcu memnuniyeti üzerinde en güçlü etkiye sahip faktörler hangileridir?
-Uçuş gecikmeleri müşteri memnuniyetini önemli ölçüde düşürüyor mu?
-Business Class yolcuları, Ekonomi sınıfı yolcularına göre daha mı memnun?
-Müşteri sadakati memnuniyet seviyelerini etkiliyor mu?
-Seyahat amacı müşteri memnuniyetini etkiler mi?
+1. Yolcu memnuniyetiyle en güçlü ilişkiye sahip faktörler hangileridir?
+2. Uçuş gecikmeleri müşteri memnuniyetini nasıl etkiler?
+3. Business Class yolcuları, Economy sınıfı yolcularına göre daha mı memnundur?
+4. Müşteri tipi (sadık veya sadık olmayan) memnuniyet düzeyleriyle nasıl ilişkilidir?
+5. Seyahat amacı müşteri memnuniyetini nasıl etkiler?
 
 
 
-Veri Seti
+## Veri Seti
 Veri seti, havayolu yolcularından seyahat deneyimleri ve memnuniyet seviyeleri hakkında toplanan bilgileri içermektedir.
 
-Veri Seti Özeti
+### Veri Seti Özeti
 
-Gözlem sayısı: 103.904
-
-Ham CSV sütun sayısı: 25 (indeks ve kimlik sütunları dâhil)
-
-Hedef değişken: Memnuniyet (Satisfaction)
-
-Veri seti aşağıdaki konularda bilgiler içermektedir:
-
-Yolcu demografisi
-
-Uçuş bilgileri
-
-Seyahat sınıfı
-
-Müşteri tipi
-
-Uçuş gecikmeleri
-
-Uçak içi hizmet puanları
-
-Genel yolcu memnuniyeti
+| Özellik | Açıklama |
+|---|---|
+| Kaynak | Kaggle — Airline Passenger Satisfaction |
+| Gözlem sayısı | 103.904 yolcu kaydı |
+| Ham CSV sütun sayısı | 25 (indeks ve kimlik alanları dâhil) |
+| Analizde kullanılan değişken sayısı | 24 |
+| Hedef değişken | `Satisfaction` (memnun / memnun değil) |
+| Kapsam | Yolcu demografisi, uçuş özellikleri, seyahat sınıfı ve amacı, müşteri tipi, gecikmeler ve uçak içi hizmet puanları |
 
 
 

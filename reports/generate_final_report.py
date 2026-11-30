@@ -63,7 +63,7 @@ def header(c, eyebrow, title, subtitle, page):
     wrap(c, subtitle, 42, H - 99, W - 84, 9, 13, colors.HexColor("#D8E5F5"))
     c.setStrokeColor(colors.HexColor("#DDE5EF"))
     c.line(42, 36, W - 42, 36)
-    txt(c, 42, 22, "Havayolu Yolcu Memnuniyeti Analizi  •  train.csv", 7, GREY)
+    txt(c, 42, 22, "Airline Passenger Satisfaction Analysis  •  train.csv", 7, GREY)
     c.setFont("Arial", 7)
     c.setFillColor(GREY)
     c.drawRightString(W - 42, 22, f"{page} / 2")
@@ -81,7 +81,7 @@ def bar_chart(c, x, y, width, height, title, values, color=BLUE, max_value=100, 
         rounded(c, x + label_w, yy, chart_w * min(max(value, 0) / max_value, 1), 12, color, 6)
         c.setFont("Arial-Bold", 8)
         c.setFillColor(NAVY)
-        c.drawRightString(x + width, yy + 2, f"{value:.1f}{suffix}".replace(".", ","))
+        c.drawRightString(x + width, yy + 2, f"{value:.1f}{suffix}")
         top -= row_h
 
 
@@ -103,43 +103,43 @@ def main():
     low_services = sorted(service_unsat.items(), key=lambda item: item[1])[:4]
 
     c = canvas.Canvas(str(OUTPUT), pagesize=A4)
-    c.setTitle("Havayolu Yolcu Memnuniyeti - Görsel Final Raporu")
-    c.setAuthor("Tuğçe Çelik")
+    c.setTitle("Airline Passenger Satisfaction - Visual Final Report")
+    c.setAuthor("Tugce Celik")
     margin = 42
-    header(c, "Yönetici özeti · 2026", "Yolcu deneyiminin fotoğrafı", "103 binin üzerinde anket yanıtından memnuniyeti etkileyen başlıca segment ve hizmet sinyalleri.", 1)
+    header(c, "Passenger experience · 2026", "Passenger Satisfaction at a Glance", "Insights from more than 103,000 survey responses reveal the passenger segments and service factors most associated with satisfaction.", 1)
 
     card_y, card_h, gap = H - 212, 54, 10
     card_w = (W - 2 * margin - 3 * gap) / 4
-    metrics = [(f"{n:,}", "anket yanıtı"), (f"%{rate:.1f}".replace(".", ","), "memnun"), (f"%{dissatisfied:.1f}".replace(".", ","), "memnun değil"), (f"{avg_delay:.1f} dk", "ort. varış gecikmesi")]
+    metrics = [(f"{n:,}", "survey responses"), (f"{rate:.1f}%", "satisfied"), (f"{dissatisfied:.1f}%", "dissatisfied"), (f"{avg_delay:.1f} min", "avg. arrival delay")]
     for i, (value, label) in enumerate(metrics):
         x = margin + i * (card_w + gap)
         rounded(c, x, card_y, card_w, card_h, WHITE, 11, colors.HexColor("#E1E8F0"))
         txt(c, x + 10, card_y + 31, value, 16, NAVY, "Arial-Bold")
         txt(c, x + 10, card_y + 13, label, 7.5, GREY)
 
-    by_class = [("Business", class_rates.get("Business", 0)), ("Eco Plus", class_rates.get("Eco Plus", 0)), ("Economy", class_rates.get("Eco", 0))]
-    by_travel = [("İş seyahati", travel_rates.get("Business travel", 0)), ("Kişisel", travel_rates.get("Personal Travel", 0))]
-    by_customer = [("Sadık müşteri", customer_rates.get("Loyal Customer", 0)), ("Sadık olmayan", customer_rates.get("disloyal Customer", 0))]
+    by_class = [("Business", class_rates.get("Business", 0)), ("Economy Plus", class_rates.get("Eco Plus", 0)), ("Economy", class_rates.get("Eco", 0))]
+    by_travel = [("Business travel", travel_rates.get("Business travel", 0)), ("Personal travel", travel_rates.get("Personal Travel", 0))]
+    by_customer = [("Loyal customer", customer_rates.get("Loyal Customer", 0)), ("Disloyal customer", customer_rates.get("disloyal Customer", 0))]
     chart_y = H - 400
     chart_h = 142
-    bar_chart(c, margin, chart_y, W / 2 - 55, chart_h, "Sınıfa göre memnuniyet", by_class)
-    bar_chart(c, W / 2 + 12, chart_y, W / 2 - 54, chart_h, "Seyahat amacına göre", by_travel)
-    bar_chart(c, margin, chart_y - 157, W - 2 * margin, chart_h, "Müşteri tipine göre memnuniyet", by_customer)
+    bar_chart(c, margin, chart_y, W / 2 - 55, chart_h, "Satisfaction by travel class", by_class)
+    bar_chart(c, W / 2 + 12, chart_y, W / 2 - 54, chart_h, "Satisfaction by travel purpose", by_travel)
+    bar_chart(c, margin, chart_y - 157, W - 2 * margin, chart_h, "Satisfaction by customer type", by_customer)
 
     insight_y = chart_y - 190
     rounded(c, margin, insight_y - 82, W - 2 * margin, 82, PALE, 12)
-    txt(c, margin + 14, insight_y - 20, "Öne çıkan bulgu", 10, NAVY, "Arial-Bold")
-    text = (f"Memnuniyet sınıf ve seyahat amacına göre belirgin biçimde değişiyor. Business sınıfında oran % {class_rates.get('Business', 0):.1f}; Economy sınıfında % {class_rates.get('Eco', 0):.1f}. "
-            f"İş seyahatinde % {travel_rates.get('Business travel', 0):.1f} olan memnuniyet, kişisel seyahatte % {travel_rates.get('Personal Travel', 0):.1f}. "
-            "Bu farklar yolcu segmentlerine göre hizmet deneyimini incelemeyi öncelikli kılıyor.")
+    txt(c, margin + 14, insight_y - 20, "Key finding", 10, NAVY, "Arial-Bold")
+    text = (f"Satisfaction varies by travel class and purpose. Rates are {class_rates.get('Business', 0):.1f}% in Business and {class_rates.get('Eco', 0):.1f}% in Economy. "
+            f"The rate is {travel_rates.get('Business travel', 0):.1f}% for business travel and {travel_rates.get('Personal Travel', 0):.1f}% for personal travel. "
+            "These gaps make segment-specific service experience a priority for further investigation.")
     wrap(c, text, margin + 14, insight_y - 40, W - 2 * margin - 28, 8.5, 12, INK)
     c.showPage()
 
-    header(c, "Hizmet kalitesi · operasyon", "İyileştirme alanları", "Memnun yolcular ile memnun olmayan yolcuların hizmet puanları ve operasyonel gecikme ölçümleri karşılaştırıldı.", 2)
+    header(c, "Service quality · operations", "Areas for Improvement", "Service ratings and operational delay measures were compared between satisfied and dissatisfied passengers.", 2)
     chart2_y = H - 270
     # Paired horizontal bars on a common 0-5 scale.
-    txt(c, margin, chart2_y + 20, "Hizmet puanları (1–5)", 12, NAVY, "Arial-Bold")
-    chart_items = [("Wi-Fi", "Inflight wifi service"), ("Online boarding", "Online boarding"), ("Koltuk konforu", "Seat comfort"), ("Eğlence", "Inflight entertainment"), ("Kabin hizmeti", "On-board service"), ("Bacak mesafesi", "Leg room service"), ("Yiyecek-içecek", "Food and drink"), ("Temizlik", "Cleanliness")]
+    txt(c, margin, chart2_y + 20, "Service ratings (1–5)", 12, NAVY, "Arial-Bold")
+    chart_items = [("Wi-Fi", "Inflight wifi service"), ("Online boarding", "Online boarding"), ("Seat comfort", "Seat comfort"), ("Entertainment", "Inflight entertainment"), ("On-board service", "On-board service"), ("Legroom", "Leg room service"), ("Food and drink", "Food and drink"), ("Cleanliness", "Cleanliness")]
     start_y = chart2_y - 14
     label_w = 100
     bar_w = 205
@@ -154,24 +154,24 @@ def main():
         start_y -= 34
     # legend
     rounded(c, margin + label_w, start_y + 2, 7, 7, BLUE, 3)
-    txt(c, margin + label_w + 12, start_y + 2, "Memnun değil", 7, GREY)
+    txt(c, margin + label_w + 12, start_y + 2, "Dissatisfied", 7, GREY)
     rounded(c, margin + label_w + 95, start_y + 2, 7, 7, TEAL, 3)
-    txt(c, margin + label_w + 107, start_y + 2, "Memnun", 7, GREY)
+    txt(c, margin + label_w + 107, start_y + 2, "Satisfied", 7, GREY)
 
     box_y = start_y - 112
     rounded(c, margin, box_y, W - 2 * margin, 82, PALE, 12)
-    txt(c, margin + 14, box_y + 61, "Operasyonel gecikme", 10, NAVY, "Arial-Bold")
+    txt(c, margin + 14, box_y + 61, "Operational delays", 10, NAVY, "Arial-Bold")
     unsat_delay = delay_group.get(False, float("nan"))
     sat_delay = delay_group.get(True, float("nan"))
-    wrap(c, f"Varış gecikmesi ortalaması tüm yolcularda {avg_delay:.1f} dakika. Memnun olmayan yolcularda {unsat_delay:.1f} dakika, memnun yolcularda {sat_delay:.1f} dakika. Bu veri ilişkisi tek başına nedensellik göstermez; gecikme iletişimi ve operasyon iyileştirmeleri ayrıca izlenmelidir.", margin + 14, box_y + 43, W - 2 * margin - 28, 8.5, 12, INK)
+    wrap(c, f"Average arrival delay is {avg_delay:.1f} minutes across all passengers, {unsat_delay:.1f} minutes for dissatisfied passengers, and {sat_delay:.1f} minutes for satisfied passengers. This association alone does not establish causation; delay communications and operational improvements should be monitored separately.", margin + 14, box_y + 43, W - 2 * margin - 28, 8.5, 12, INK)
 
     # concise actions
     action_y = box_y - 25
-    txt(c, margin, action_y, "Karar gündemi", 12, NAVY, "Arial-Bold")
+    txt(c, margin, action_y, "Recommended Actions", 12, NAVY, "Arial-Bold")
     actions = [
-        "Economy yolcularında özellikle Wi-Fi, online boarding ve koltuk konforu puanlarını takip edin.",
-        "Kişisel seyahat segmentini ayrı izleyip beklentileri karşılayan hizmet iyileştirmelerini deneyin.",
-        "Gecikme yaşayan yolcular için bilgilendirme zamanını ve memnuniyet geri bildirimini birlikte ölçün.",
+        "Track Wi-Fi, online boarding, and seat comfort ratings among Economy passengers.",
+        "Monitor personal travelers separately and test service improvements that address their needs.",
+        "For passengers affected by delays, measure notification timing alongside satisfaction feedback.",
     ]
     yy = action_y - 21
     for i, item in enumerate(actions, 1):
@@ -181,7 +181,7 @@ def main():
         yy = wrap(c, item, margin + 18, yy + 1, W - 2 * margin - 18, 8.5, 13, INK)
         yy -= 8
 
-    note = f"Kapsam: {n:,} gözlem, {df.shape[1]} sütun; satisfaction hedefi. Arrival Delay in Minutes alanında {df['Arrival Delay in Minutes'].isna().sum():,} eksik değer var; gecikme ortalamaları mevcut değerler üzerinden hesaplandı. Puanlar 1–5 ölçeğindedir. Segment sonuçları betimseldir."
+    note = f"Coverage: {n:,} observations, {df.shape[1]} columns; satisfaction is the target. The Arrival Delay in Minutes field has {df['Arrival Delay in Minutes'].isna().sum():,} missing value(s); delay averages use available values. Ratings use a 1–5 scale. Segment comparisons are descriptive."
     wrap(c, note, margin, 52, W - 2 * margin, 7.3, 10, GREY)
     c.save()
     print(f"created {OUTPUT} ({OUTPUT.stat().st_size:,} bytes)")

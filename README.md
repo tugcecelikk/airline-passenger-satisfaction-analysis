@@ -1,4 +1,4 @@
-# ✈️ Havayolu Yolcu Memnuniyeti Analizi
+#  Havayolu Yolcu Memnuniyeti Analizi
 
 > **103.904 yolcu anketini analiz ederek memnuniyeti hangi yolcu segmentlerinin, hizmet puanlarının ve uçuş gecikmelerinin etkilediğini ortaya koyan veri analizi projesi.** Sonuçlar, etkileşimli dashboard ve grafiklerle özetlenmiş final raporuyla sunulmuştur.
 
@@ -17,7 +17,7 @@
 
 ## Final Rapor
 
-[📄 İngilizce final raporunu aç veya indir (PDF)](reports/Final_Report.pdf)
+[📄 Final Raporu(PDF)](reports/Final_Report.pdf)
 
 [![İngilizce final raporu önizlemesi](reports/Final_Report_preview.png)](reports/Final_Report.pdf)
 
